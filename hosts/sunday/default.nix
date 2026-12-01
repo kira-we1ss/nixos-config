@@ -144,6 +144,7 @@ in
     whois
     zed-editor
     zip
+    nixos-rebuild
     (firefox.override {
       appDataDir = "/Users/kweiss/.local/share/firefox";
     })
