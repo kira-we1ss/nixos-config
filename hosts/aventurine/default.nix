@@ -1,5 +1,16 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  helium,
+  nixpkgs-unstable,
+  ...
+}:
 
+let
+  unstable = import nixpkgs-unstable {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfree = true;
+  };
+in
 {
   modules = {
     nix.enable = true;
@@ -47,6 +58,12 @@
 
   programs.firefox.enable = true;
   programs.fish.enable = true;
+  programs.throne = {
+    enable = true;
+    tunMode.enable = true;
+  };
+  services.flatpak.enable = true;
+  services.printing.enable = true;
   programs.direnv.enable = true;
   programs.direnv.nix-direnv.enable = true;
   programs.nix-ld.enable = true;
@@ -74,14 +91,41 @@
     vim
     htop
     fastfetch
+    hyfetch
     unzip
     zip
+    unrar
     rsync
     jq
     nil
     nixd
     nix-output-monitor
     bitwarden-desktop
+    zed-editor
+    unstable.opencode
+    gh
+    python3
+    bun
+    nodejs
+    pnpm
+    dig
+    dnsutils
+    mtr
+    whois
+    file
+    usbutils
+    binutils
+    lm_sensors
+    socat
+    krita
+    poedit
+    cloc
+    feishin
+    jellyfin-desktop
+    jellyfin-rpc
+    moonlight-qt
+    localsend
+    helium.packages.x86_64-linux.default
   ];
 
   system.stateVersion = "26.05";

@@ -16,8 +16,6 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
-    # 2026-10-19: removed nix-cachyos-kernel (xddxdd) - maintainer's servers
-    # compromised (incl. attic signing key), see repo issue #110
     helium = {
       url = "github:amaanq/helium-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -34,7 +32,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     kimi-code = {
-      # Same revision as the current nix profile installation.
       url = "github:MoonshotAI/kimi-code/f8e15c7a9be44fe4e0361a4ce57eaf690e05476a";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
@@ -95,10 +92,10 @@
     in
     {
       nixosConfigurations = {
-        # Current Btrfs installation. Rebuilds of this target stay unchanged.
+        # Old Btrfs installation.
         xiaolong = mkHost "xiaolong" [ ./hosts/xiaolong/hardware-configuration.nix ];
 
-        # Clean ZFS installation via disko-install; does not affect xiaolong.
+        # Clean ZFS installation via disko-install
         xiaolong-zfs = mkHost "xiaolong" [
           disko.nixosModules.disko
           ./hosts/xiaolong/disko.nix
