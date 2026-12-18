@@ -8,6 +8,8 @@
 
 let
   mtrPacketPath = "/usr/local/libexec/mtr-packet";
+  screenshotLocation = "/Users/kweiss/Pictures/Screenshots";
+  screenrecordingLocation = "/Users/kweiss/Movies/Screen recordings";
 in
 {
   imports = [
@@ -42,8 +44,6 @@ in
   ];
 
   system.activationScripts.postActivation.text = ''
-    /bin/mkdir -p /Library/Preferences/FeatureFlags/Domain
-    /usr/bin/defaults write /Library/Preferences/FeatureFlags/Domain/TCC AX_TRANSPARENCY_INDICATOR -dict Enabled -bool false
     /usr/bin/install -d -o root -g wheel -m 0755 /usr/local/libexec
     /usr/bin/install -o root -g wheel -m 4755 ${pkgs.mtr}/bin/mtr-packet ${mtrPacketPath}
   '';
@@ -77,6 +77,11 @@ in
   };
 
   system.defaults.NSGlobalDomain.AppleInterfaceStyle = "Dark";
+  system.defaults.screencapture.location = screenshotLocation;
+  system.defaults.CustomUserPreferences."com.apple.screencapture" = {
+    "location-screenshot" = screenshotLocation;
+    "location-screenrecording" = screenrecordingLocation;
+  };
   system.defaults.dock = {
     autohide = false;
     show-recents = false;
@@ -145,9 +150,18 @@ in
     zed-editor
     zip
     nixos-rebuild
-    (firefox.override {
-      appDataDir = "/Users/kweiss/.local/share/firefox";
-    })
+    aria2
+    scrcpy
+    python3
+    localsend
+    supertuxkart
+    unstable.jellyfin-desktop
+    jellyfin-rpc
+    signal-desktop
+    stress-ng
+    zulu25
+    prismlauncher
+    remmina
   ];
 
   environment.variables = {

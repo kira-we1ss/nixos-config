@@ -37,6 +37,10 @@
       url = "github:MoonshotAI/kimi-code/f8e15c7a9be44fe4e0361a4ce57eaf690e05476a";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    nix-rosetta-builder = {
+      url = "github:cpick/nix-rosetta-builder";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -51,6 +55,7 @@
       nix-flatpak,
       kimi-code,
       bootvine,
+      nix-rosetta-builder,
       ...
     }:
     let
@@ -87,6 +92,10 @@
           modules = [
             home-manager.darwinModules.home-manager
             { home-manager.extraSpecialArgs = { inherit kimi-code unstable; }; }
+            nix-rosetta-builder.darwinModules.default
+            {
+              nix-rosetta-builder.onDemand = true;
+            }
             ./hosts/${name}
           ];
         };
