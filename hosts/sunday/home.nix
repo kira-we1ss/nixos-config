@@ -22,8 +22,9 @@
   programs.omniwm = {
     enable = true;
     package = unstable.omniwm;
-    settings = ./omniwm-settings.toml;
   };
+
+  home.file.".config/omniwm/settings.luau".source = ./omniwm-settings.luau;
 
   programs.direnv = {
     enable = true;
