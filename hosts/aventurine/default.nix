@@ -122,7 +122,6 @@ in
     cloc
     feishin
     jellyfin-desktop
-    jellyfin-rpc
     moonlight-qt
     localsend
     helium.packages.x86_64-linux.default
