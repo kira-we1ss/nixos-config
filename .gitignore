@@ -4,3 +4,4 @@ result
 docs/
 modules/network/static-hosts.nix
 tests/
+.DS_Store

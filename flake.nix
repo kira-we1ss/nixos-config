@@ -23,6 +23,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixos-hardware.url = "github:NixOS/nixos-hardware";
     disko = {
       url = "github:nix-community/disko/latest";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -47,6 +48,7 @@
       home-manager-master,
       helium,
       nixpkgs-unstable,
+      nixos-hardware,
       disko,
       nix-flatpak,
       kimi-code,
@@ -101,6 +103,13 @@
           disko.nixosModules.disko
           ./hosts/xiaolong/disko.nix
           ./hosts/xiaolong/zfs.nix
+        ];
+
+        aventurine = mkHost "aventurine" [
+          disko.nixosModules.disko
+          nixos-hardware.nixosModules.microsoft-surface-pro-intel
+          ./hosts/surface/disko.nix
+          ./hosts/surface/hardware-configuration.nix
         ];
       };
 
