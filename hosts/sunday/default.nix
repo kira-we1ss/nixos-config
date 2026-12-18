@@ -18,6 +18,28 @@ in
 
   modules.nix.enable = true;
 
+  nix.linux-builder = {
+    enable = true;
+    package = unstable.darwin.linux-builder-vz;
+    systems = [
+      "aarch64-linux"
+      "x86_64-linux"
+    ];
+    ephemeral = true;
+    maxJobs = 4;
+    config = {
+      virtualisation = {
+        cores = 8;
+        darwin-builder = {
+          diskSize = 40 * 1024;
+          memorySize = 8 * 1024;
+        };
+      };
+    };
+  };
+
+  nix.settings.trusted-users = [ "@admin" ];
+
   nixpkgs.hostPlatform = "aarch64-darwin";
   system.primaryUser = "kweiss";
   system.stateVersion = 6;
@@ -128,6 +150,7 @@ in
     moonlight-qt
     mtr
     netbird
+    netbird-ui
     nil
     nix-output-monitor
     nixd
