@@ -3,6 +3,6 @@
   imports = [
     ./netbird.nix
     ./tailscale.nix
-    ./static-hosts.nix
+    #./static-hosts.nix
   ];
 }
