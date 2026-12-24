@@ -105,8 +105,8 @@
         aventurine = mkHost "aventurine" [
           disko.nixosModules.disko
           nixos-hardware.nixosModules.microsoft-surface-pro-intel
-          ./hosts/surface/disko.nix
-          ./hosts/surface/hardware-configuration.nix
+          ./hosts/aventurine/disko.nix
+          ./hosts/aventurine/hardware-configuration.nix
         ];
       };
 
