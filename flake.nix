@@ -32,6 +32,7 @@
       url = "github:MoonshotAI/kimi-code/f8e15c7a9be44fe4e0361a4ce57eaf690e05476a";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    surface-kernel-cache.url = "github:Fourthstruck/nixos-surface-kernel-cache";
   };
 
   outputs =
@@ -101,6 +102,7 @@
         aventurine = mkHost "aventurine" [
           disko.nixosModules.disko
           nixos-hardware.nixosModules.microsoft-surface-pro-intel
+          surface-kernel-cache.nixosModules.default
           ./hosts/aventurine/disko.nix
           ./hosts/aventurine/hardware-configuration.nix
         ];
