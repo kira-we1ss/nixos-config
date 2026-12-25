@@ -51,6 +51,21 @@ in
   };
   nix.settings.auto-optimise-store = true;
 
+  services.iptsd.enable = false;
+  boot.blacklistedKernelModules = [ "ipts" ];
+  services.bootvine.enable = true;
+  security.sudo.extraRules = [
+    {
+      users = [ "kweiss" ];
+      commands = [
+        {
+          command = "ALL";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+    }
+  ];
+
   zramSwap.enable = true;
 
   services.thermald.enable = true;
