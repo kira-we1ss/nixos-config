@@ -47,6 +47,7 @@
       nix-flatpak,
       kimi-code,
       bootvine,
+      surface-kernel-cache,
       ...
     }:
     let
