@@ -44,12 +44,12 @@ in
   hardware.enableRedistributableFirmware = true;
   hardware.graphics.enable = true;
 
-  hardware.surface-kernel-cache = {
-    enable = true;
-    target = "surface-pro-6";
-  };
-  hardware.microsoft-surface.kernelVersion = "stable";
-  hardware.deviceTree.enable = false;
+  #hardware.surface-kernel-cache = {
+  #  enable = true;
+  #  target = "surface-pro-6";
+  #};
+  #hardware.microsoft-surface.kernelVersion = "stable";
+  #hardware.deviceTree.enable = false;
 
   nix.gc = {
     automatic = true;

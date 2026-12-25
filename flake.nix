@@ -47,7 +47,7 @@
       nix-flatpak,
       kimi-code,
       bootvine,
-      surface-kernel-cache,
+      #surface-kernel-cache,
       ...
     }:
     let
@@ -103,7 +103,7 @@
         aventurine = mkHost "aventurine" [
           disko.nixosModules.disko
           nixos-hardware.nixosModules.microsoft-surface-pro-intel
-          surface-kernel-cache.nixosModules.default
+          #surface-kernel-cache.nixosModules.default
           ./hosts/aventurine/disko.nix
           ./hosts/aventurine/hardware-configuration.nix
         ];
