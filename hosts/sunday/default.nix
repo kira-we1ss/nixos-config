@@ -31,7 +31,7 @@ in
         cores = 8;
         darwin-builder = {
           diskSize = 40 * 1024;
-          memorySize = 8 * 1024;
+          memorySize = 12 * 1024;
         };
       };
     };
