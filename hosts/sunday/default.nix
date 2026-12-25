@@ -1,7 +1,6 @@
 {
   lib,
   pkgs,
-  home-manager-master,
   unstable,
   ...
 }:
@@ -93,7 +92,6 @@ in
     sharedModules = [
       ../../modules/home/fish.nix
       ../../modules/home/kitty.nix
-      "${home-manager-master}/modules/programs/omniwm.nix"
     ];
     users.kweiss = ./home.nix;
   };
@@ -150,7 +148,7 @@ in
     moonlight-qt
     mtr
     netbird
-    netbird-ui
+    unstable.netbird-ui
     nil
     nix-output-monitor
     nixd
@@ -179,7 +177,6 @@ in
     localsend
     supertuxkart
     unstable.jellyfin-desktop
-    jellyfin-rpc
     signal-desktop
     stress-ng
     zulu25

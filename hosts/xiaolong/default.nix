@@ -142,7 +142,6 @@ in
     nix-output-monitor
     socat
     jellyfin-desktop
-    jellyfin-rpc
     discord
     bun
     playwright-driver.browsers
