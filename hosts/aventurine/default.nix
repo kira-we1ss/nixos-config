@@ -49,6 +49,7 @@ in
     target = "surface-pro-6";
   };
   hardware.microsoft-surface.kernelVersion = "stable";
+  hardware.deviceTree.enable = false;
 
   nix.gc = {
     automatic = true;
