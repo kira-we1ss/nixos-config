@@ -1,13 +1,16 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, osConfig ? { }, ... }:
 
 let
   cfg = config.modules.fish;
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
+  hostName = osConfig.networking.hostName or "";
   configPath =
     if isDarwin then "/Users/kweiss/Projects/nixos-config" else "/home/kweiss/Projects/nixos-config";
   rebuildCommand =
     if isDarwin then
       "sudo darwin-rebuild switch --flake path:${configPath}#sunday"
+    else if hostName == "sunday-nix" then
+      "sudo nixos-rebuild switch --flake path:${configPath}#sunday-nix"
     else
       "sudo nixos-rebuild switch --flake path:${configPath}#xiaolong-zfs";
 in

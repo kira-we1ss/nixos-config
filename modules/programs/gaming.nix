@@ -9,7 +9,7 @@ in
   config = lib.mkIf cfg.enable {
     programs.gamemode.enable = true;
     programs.steam.enable = true;
-    programs.gamescope = {
+    programs.gamescope = lib.mkIf pkgs.stdenv.hostPlatform.isx86_64 {
       enable = true;
       capSysNice = true;
     };
@@ -19,12 +19,13 @@ in
     environment.systemPackages = with pkgs; [
       steam-devices-udev-rules
       gamemode
+      libdecor
+      prismlauncher
+    ] ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 (with pkgs; [
       gamescope
       lutris
-      libdecor
       wine-staging
       winetricks
-      prismlauncher
-    ];
+    ]);
   };
 }

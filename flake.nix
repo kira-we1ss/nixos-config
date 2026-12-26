@@ -12,6 +12,10 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    home-manager-aurora = {
+      url = "github:nix-community/home-manager/master";
+      inputs.nixpkgs.follows = "aurora/nixpkgs";
+    };
 
     helium = {
       url = "github:amaanq/helium-flake";
@@ -19,6 +23,7 @@
     };
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
+    aurora.url = "github:aurora-silicon/nixos-aurora/channel-testing";
     disko = {
       url = "github:nix-community/disko/latest";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -40,9 +45,11 @@
       nixpkgs,
       nix-darwin,
       home-manager,
+      home-manager-aurora,
       helium,
       nixpkgs-unstable,
       nixos-hardware,
+      aurora,
       disko,
       nix-flatpak,
       kimi-code,
@@ -66,6 +73,33 @@
             ./modules
             ./hosts/${name}
           ] ++ extraModules;
+        };
+
+      mkAuroraHost =
+        name:
+        aurora.inputs.nixpkgs.lib.nixosSystem {
+          system = "aarch64-linux";
+          specialArgs = {
+            inherit helium nixpkgs-unstable;
+          };
+          modules = [
+            aurora.inputs.apple-silicon.nixosModules.default
+            aurora.nixosModules.default
+            aurora.nixosModules.image
+            aurora.nixosModules.installed
+            home-manager-aurora.nixosModules.home-manager
+            nix-flatpak.nixosModules.nix-flatpak
+            bootvine.nixosModules.default
+            { home-manager.extraSpecialArgs = { inherit kimi-code; }; }
+            ./modules
+            ./hosts/${name}
+            {
+              nixpkgs.overlays = [
+                aurora.inputs.apple-silicon.overlays.default
+                aurora.overlays.default
+              ];
+            }
+          ];
         };
 
       mkDarwin =
@@ -107,6 +141,8 @@
           ./hosts/aventurine/disko.nix
           ./hosts/aventurine/hardware-configuration.nix
         ];
+
+        sunday-nix = mkAuroraHost "sunday-nix";
       };
 
       darwinConfigurations.sunday = mkDarwin "sunday";

@@ -15,9 +15,10 @@ in
     };
     environment.systemPackages = with pkgs; [
       xwayland-satellite
-      waywallen
       wl-clipboard
       swaybg
+    ] ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
+      waywallen
     ];
   };
 }
